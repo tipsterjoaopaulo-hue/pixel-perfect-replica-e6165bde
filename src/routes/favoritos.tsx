@@ -1,0 +1,7 @@
+import { createFileRoute,Link } from '@tanstack/react-router';
+import { Heart, ArrowRight } from 'lucide-react';
+import { products } from '@/data/products';
+import { useStore } from '@/components/store/store-context';
+import { ProductCard } from '@/components/store/product-card';
+export const Route=createFileRoute('/favoritos')({head:()=>({meta:[{title:'Seus favoritos | Só Mantos BR'},{name:'description',content:'Os mantos que você quer levar para sua torcida.'},{property:'og:title',content:'Seus favoritos | Só Mantos BR'},{property:'og:description',content:'Guarde os seus mantos favoritos enquanto explora a loja.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Favorites});
+function Favorites() {const {favorites,ready}=useStore();const selected=products.filter(p=>favorites.includes(p.id));return <main className="container favorites-page"><span className="eyebrow">SEPARADOS COM PAIXÃO</span><h1>Seus favoritos.</h1><p className="page-subtitle">Os mantos que ganharam seu coração.</p>{!ready?<div className="empty-state">Carregando favoritos…</div>:selected.length?<div className="product-grid">{selected.map(p=><ProductCard key={p.id} product={p}/>)}</div>:<div className="empty-state"><Heart size={48} strokeWidth={1}/><h2>Ainda não escolheu seu favorito?</h2><p>Toque no coração de uma peça para guardá-la aqui.</p><Link to="/catalogo" className="btn btn-dark">Explorar catálogo <ArrowRight size={18}/></Link></div>}</main>;}

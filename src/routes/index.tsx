@@ -1,23 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowRight, ArrowUpRight, Globe2, Flag, Trophy, History, MoveUpRight, Shirt } from 'lucide-react';
+import { products, categories } from '@/data/products';
+import { ProductCard } from '@/components/store/product-card';
+export const Route = createFileRoute('/')({ head:()=>({meta:[{title:'Só Mantos BR — Futebol é identidade'},{name:'description',content:'Camisas de futebol para todos os públicos. Explore clubes brasileiros, Europa, seleções e retrô na Só Mantos BR.'},{property:'og:title',content:'Só Mantos BR — Futebol é identidade'},{property:'og:description',content:'Encontre o manto do seu time. Pedidos pelo WhatsApp.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Home });
+const icons=[MoveUpRight,Trophy,Globe2,Flag,History];
+function Home() {return <main className="home container"><section className="hero"><div className="hero-copy"><div className="eyebrow"><span/> PAIXÃO DENTRO E FORA DE CAMPO</div><h1>Não é só camisa.<br/>É o seu <span>manto.</span></h1><p>Camisas de futebol para todos os públicos.<br/>Vista as cores que contam a sua história.</p><Link className="btn btn-green" to="/catalogo">Encontrar meu manto <ArrowRight size={20}/></Link><div className="hero-footnote"><span className="tiny-line"/> SEU TIME. SUA HISTÓRIA. SUA IDENTIDADE.</div></div><div className="hero-art" aria-hidden="true"><div className="pitch"><div className="pitch-center"/><div className="pitch-box"/></div><div className="hero-art-top"><span>A PAIXÃO NÃO<br/>SAI DE CAMPO.</span><ArrowUpRight size={26}/></div><Shirt className="hero-shirt" strokeWidth={0.55}/><div className="hero-number">10</div><div className="hero-art-bottom"><span>SÓ MANTOS BR</span><span>PARA QUEM VIVE O JOGO.</span></div></div></section><section className="category-section"><div className="section-title"><div><span className="eyebrow">ENCONTRE A SUA TORCIDA</span><h2>Todo futebol tem seu manto.</h2></div><Link to="/catalogo" className="text-link">Explorar catálogo <ArrowUpRight size={18}/></Link></div><div className="category-grid">{categories.map((category,index)=>{const Icon=icons[index] ?? Shirt;return <Link className="category-card" key={category} to="/catalogo" search={{categoria:category}}><Icon size={27} strokeWidth={1.4}/><span>{category}</span><ArrowUpRight size={17}/></Link>;})}</div></section><section className="launch-section"><div className="section-title"><div><span className="eyebrow">NOVOS MANTOS, MESMA PAIXÃO</span><h2>Em campo: lançamentos.</h2></div><Link to="/catalogo" search={{categoria:'Lançamentos'}} className="text-link">Ver todos <ArrowRight size={18}/></Link></div><div className="product-grid">{products.filter(p=>p.newRelease).slice(0,4).map((product,index)=><ProductCard key={product.id} product={product} index={index}/>)}</div></section><section className="manifesto"><span className="eyebrow">DO PRIMEIRO JOGO À VIDA INTEIRA</span><h2>O time muda o seu dia.<br/>O manto conta a sua história.</h2><Link to="/catalogo" className="text-link">Encontre o seu <ArrowUpRight size={19}/></Link><span className="manifesto-mark" aria-hidden="true">BR</span></section></main>;}

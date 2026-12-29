@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Store architecture
+- Keep the editable sample catalog in `src/data/products.ts` and the store contact configuration in `src/data/config.ts`; this allows future repository edits without changing UI code.
+- Keep cart and favorites in the shared React provider for the current visit, with a hydration-ready indicator; this structural storefront does not persist customer data or require account infrastructure.
+- Validate WhatsApp orders with the shared Zod schema both in the UI and server function before constructing an encoded manual-send link; this prevents malformed orders without adding messaging-service credentials.
