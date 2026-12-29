@@ -1,19 +1,39 @@
 export const categories = ['Lançamentos', 'Clubes brasileiros', 'Europa', 'Seleções', 'Retrô'] as const;
 export const audiences = ['Masculino', 'Feminino', 'Infantil'] as const;
 export const sizes = ['P', 'M', 'G', 'GG', 'GGG'] as const;
-export type Product = { id: string; name: string; team: string; season: string; type: 'Casa' | 'Fora' | 'Terceira'; version: 'Torcedor' | 'Jogador'; category: typeof categories[number]; audience: typeof audiences[number]; newRelease: boolean; image: string };
-// Catálogo de exemplo. Substitua os dados e preencha image com a URL da foto real.
+export type Product = { id: string; name: string; team: string; season: string; type: 'Casa' | 'Fora' | 'Terceira'; version: 'Torcedor' | 'Jogador' | 'A confirmar'; category: typeof categories[number]; audience: typeof audiences[number]; newRelease: boolean; image: string };
+// Primeira leva do catálogo geral atual (28/12/2026). Fotos de referência para a prévia;
+// a foto final publicada deve vir do fornecedor da loja ou ser própria. Preço e
+// disponibilidade são sempre confirmados no WhatsApp — nada de valor ou estoque inventado.
 export const products: Product[] = [
-  { id:'brasil-2026', name:'Brasil 2026', team:'Brasil', season:'2026', type:'Casa', version:'Torcedor', category:'Seleções', audience:'Masculino', newRelease:true, image:'' },
-  { id:'fortaleza', name:'Fortaleza Casa', team:'Fortaleza', season:'A confirmar', type:'Casa', version:'Torcedor', category:'Clubes brasileiros', audience:'Masculino', newRelease:true, image:'' },
-  { id:'ceara', name:'Ceará Casa', team:'Ceará', season:'A confirmar', type:'Casa', version:'Torcedor', category:'Clubes brasileiros', audience:'Feminino', newRelease:true, image:'' },
-  { id:'flamengo', name:'Flamengo Casa', team:'Flamengo', season:'A confirmar', type:'Casa', version:'Torcedor', category:'Clubes brasileiros', audience:'Masculino', newRelease:true, image:'' },
-  { id:'corinthians', name:'Corinthians Casa', team:'Corinthians', season:'A confirmar', type:'Casa', version:'Torcedor', category:'Clubes brasileiros', audience:'Infantil', newRelease:false, image:'' },
-  { id:'palmeiras', name:'Palmeiras Casa', team:'Palmeiras', season:'A confirmar', type:'Casa', version:'Torcedor', category:'Clubes brasileiros', audience:'Feminino', newRelease:false, image:'' },
-  { id:'sao-paulo', name:'São Paulo Casa', team:'São Paulo', season:'A confirmar', type:'Casa', version:'Torcedor', category:'Clubes brasileiros', audience:'Masculino', newRelease:false, image:'' },
-  { id:'vasco', name:'Vasco Retrô', team:'Vasco', season:'A confirmar', type:'Casa', version:'Torcedor', category:'Retrô', audience:'Masculino', newRelease:false, image:'' },
-  { id:'real-madrid', name:'Real Madrid Casa', team:'Real Madrid', season:'A confirmar', type:'Casa', version:'Jogador', category:'Europa', audience:'Masculino', newRelease:true, image:'' },
-  { id:'barcelona', name:'Barcelona Casa', team:'Barcelona', season:'A confirmar', type:'Casa', version:'Torcedor', category:'Europa', audience:'Feminino', newRelease:false, image:'' },
-  { id:'manchester-city', name:'Manchester City Fora', team:'Manchester City', season:'A confirmar', type:'Fora', version:'Torcedor', category:'Europa', audience:'Infantil', newRelease:false, image:'' },
-  { id:'psg', name:'PSG Terceira', team:'PSG', season:'A confirmar', type:'Terceira', version:'Torcedor', category:'Europa', audience:'Masculino', newRelease:false, image:'' },
+  { id:'brasil-2026', name:'Brasil Casa 2026', team:'Brasil', season:'2026', type:'Casa', version:'Torcedor', category:'Seleções', audience:'Masculino', newRelease:true, image:'/produtos/brasil-2026-casa.svg' },
+  { id:'brasil-2026-fora', name:'Brasil Fora 2026', team:'Brasil', season:'2026', type:'Fora', version:'Jogador', category:'Seleções', audience:'Masculino', newRelease:true, image:'/produtos/brasil-2026-fora.svg' },
+  { id:'fortaleza-2026-casa', name:'Fortaleza Casa 2026/27', team:'Fortaleza', season:'2026/27', type:'Casa', version:'A confirmar', category:'Clubes brasileiros', audience:'Masculino', newRelease:true, image:'/produtos/fortaleza-2026-casa.svg' },
+  { id:'ceara-2026-casa', name:'Ceará Casa 2026/27', team:'Ceará', season:'2026/27', type:'Casa', version:'A confirmar', category:'Clubes brasileiros', audience:'Masculino', newRelease:true, image:'/produtos/ceara-2026-casa.svg' },
+  { id:'flamengo-2026-casa', name:'Flamengo Casa 2026/27', team:'Flamengo', season:'2026/27', type:'Casa', version:'Jogador', category:'Clubes brasileiros', audience:'Masculino', newRelease:true, image:'/produtos/flamengo-2026-casa.svg' },
+  { id:'corinthians-2026-casa', name:'Corinthians Casa 2026/27', team:'Corinthians', season:'2026/27', type:'Casa', version:'Torcedor', category:'Clubes brasileiros', audience:'Masculino', newRelease:true, image:'/produtos/corinthians-2026-casa.svg' },
+  { id:'palmeiras-2026-casa', name:'Palmeiras Casa 2026/27', team:'Palmeiras', season:'2026/27', type:'Casa', version:'A confirmar', category:'Clubes brasileiros', audience:'Masculino', newRelease:true, image:'/produtos/palmeiras-2026-casa.svg' },
+  { id:'sao-paulo-2026-casa', name:'São Paulo Casa 2026/27', team:'São Paulo', season:'2026/27', type:'Casa', version:'Torcedor', category:'Clubes brasileiros', audience:'Masculino', newRelease:true, image:'/produtos/sao-paulo-2026-casa.svg' },
+  { id:'vasco-2026-casa', name:'Vasco Casa 2026/27', team:'Vasco', season:'2026/27', type:'Casa', version:'Torcedor', category:'Clubes brasileiros', audience:'Masculino', newRelease:true, image:'/produtos/vasco-2026-casa.svg' },
+  { id:'botafogo-2026-casa', name:'Botafogo Casa 2026/27', team:'Botafogo', season:'2026/27', type:'Casa', version:'Torcedor', category:'Clubes brasileiros', audience:'Masculino', newRelease:true, image:'/produtos/botafogo-2026-casa.svg' },
+  { id:'gremio-2026-casa', name:'Grêmio Casa 2026', team:'Grêmio', season:'2026', type:'Casa', version:'A confirmar', category:'Clubes brasileiros', audience:'Masculino', newRelease:true, image:'/produtos/gremio-2026-casa.svg' },
+  { id:'atletico-mg-2025-26-casa', name:'Atlético-MG Casa 2025/26', team:'Atlético-MG', season:'2025/26', type:'Casa', version:'A confirmar', category:'Clubes brasileiros', audience:'Masculino', newRelease:false, image:'/produtos/atletico-mg-2026-casa.svg' },
+  { id:'santos-2026-casa', name:'Santos Casa 2026/27', team:'Santos', season:'2026/27', type:'Casa', version:'Torcedor', category:'Clubes brasileiros', audience:'Masculino', newRelease:true, image:'/produtos/santos-2026-casa.svg' },
+  { id:'real-madrid-26-27-casa', name:'Real Madrid Casa 26/27', team:'Real Madrid', season:'2026/27', type:'Casa', version:'Jogador', category:'Europa', audience:'Masculino', newRelease:true, image:'/produtos/real-madrid-26-27-casa.svg' },
+  { id:'barcelona-26-27-casa', name:'Barcelona Casa 26/27', team:'Barcelona', season:'2026/27', type:'Casa', version:'Jogador', category:'Europa', audience:'Masculino', newRelease:true, image:'/produtos/barcelona-26-27-casa.svg' },
+  { id:'manchester-city-26-27-casa', name:'Manchester City Casa 26/27', team:'Manchester City', season:'2026/27', type:'Casa', version:'Torcedor', category:'Europa', audience:'Masculino', newRelease:true, image:'/produtos/manchester-city-26-27-casa.svg' },
+  { id:'arsenal-26-27-casa', name:'Arsenal Casa 26/27', team:'Arsenal', season:'2026/27', type:'Casa', version:'Torcedor', category:'Europa', audience:'Masculino', newRelease:true, image:'/produtos/arsenal-26-27-casa.svg' },
+  { id:'liverpool-26-27-casa', name:'Liverpool Casa 26/27', team:'Liverpool', season:'2026/27', type:'Casa', version:'Jogador', category:'Europa', audience:'Masculino', newRelease:true, image:'/produtos/liverpool-26-27-casa.svg' },
+  { id:'manchester-united-26-27-casa', name:'Manchester United Casa 26/27', team:'Manchester United', season:'2026/27', type:'Casa', version:'Torcedor', category:'Europa', audience:'Masculino', newRelease:true, image:'/produtos/manchester-united-26-27-casa.svg' },
+  { id:'psg-26-27-casa', name:'PSG Casa 26/27', team:'PSG', season:'2026/27', type:'Casa', version:'Torcedor', category:'Europa', audience:'Masculino', newRelease:true, image:'/produtos/psg-26-27-casa.svg' },
+  { id:'bayern-26-27-casa', name:'Bayern de Munique Casa 26/27', team:'Bayern de Munique', season:'2026/27', type:'Casa', version:'Jogador', category:'Europa', audience:'Masculino', newRelease:true, image:'/produtos/bayern-26-27-casa.svg' },
+  { id:'milan-26-27-casa', name:'Milan Casa 26/27', team:'Milan', season:'2026/27', type:'Casa', version:'A confirmar', category:'Europa', audience:'Masculino', newRelease:true, image:'/produtos/milan-26-27-casa.svg' },
+  { id:'juventus-26-27-casa', name:'Juventus Casa 26/27', team:'Juventus', season:'2026/27', type:'Casa', version:'A confirmar', category:'Europa', audience:'Masculino', newRelease:true, image:'/produtos/juventus-26-27-casa.svg' },
+  { id:'napoli-26-27-casa', name:'Napoli Casa 26/27', team:'Napoli', season:'2026/27', type:'Casa', version:'Jogador', category:'Europa', audience:'Masculino', newRelease:true, image:'/produtos/napoli-26-27-casa.svg' },
+  { id:'portugal-2016-fora-retro', name:'Portugal Retrô Fora 2016', team:'Portugal', season:'2016', type:'Fora', version:'A confirmar', category:'Retrô', audience:'Masculino', newRelease:false, image:'/produtos/portugal-2016-fora-retro.svg' },
+  { id:'brasil-1994-fora-retro', name:'Brasil Retrô Fora 1994', team:'Brasil', season:'1994', type:'Fora', version:'A confirmar', category:'Retrô', audience:'Masculino', newRelease:false, image:'/produtos/brasil-1994-fora-retro.svg' },
+  { id:'barcelona-2003-fora-retro', name:'Barcelona Retrô Fora 2003/04', team:'Barcelona', season:'2003/04', type:'Fora', version:'A confirmar', category:'Retrô', audience:'Masculino', newRelease:false, image:'/produtos/barcelona-2003-fora-retro.svg' },
+  { id:'sao-paulo-2006-casa-retro', name:'São Paulo Retrô Casa 2006', team:'São Paulo', season:'2006', type:'Casa', version:'A confirmar', category:'Retrô', audience:'Masculino', newRelease:false, image:'/produtos/sao-paulo-2006-casa-retro.svg' },
+  { id:'corinthians-1999-fora-retro', name:'Corinthians Retrô Fora 1999/00', team:'Corinthians', season:'1999/00', type:'Fora', version:'A confirmar', category:'Retrô', audience:'Masculino', newRelease:false, image:'/produtos/corinthians-1999-fora-retro.svg' },
+  { id:'santos-2012-fora-retro', name:'Santos Retrô Fora 2012/13', team:'Santos', season:'2012/13', type:'Fora', version:'Torcedor', category:'Retrô', audience:'Masculino', newRelease:false, image:'/produtos/santos-2012-fora-retro.svg' },
 ];
